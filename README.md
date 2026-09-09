@@ -1,36 +1,45 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Lojanías Web
 
-## Getting Started
+Nueva tienda independiente de Lojanías. El diseño replica el sitio público
+actual, mientras la infraestructura se migra de Shopify a Vercel y Supabase.
+Shopify debe permanecer activo hasta validar catálogo, pedidos, pagos y SEO.
 
-First, run the development server:
+## Tecnología
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+- Next.js y TypeScript
+- Vercel para publicación
+- Supabase para base de datos, autenticación e imágenes
+- Proveedor de pagos de Ecuador por definir
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Desarrollo local
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+1. Copia `.env.example` como `.env.local`.
+2. Añade las credenciales del proyecto de Supabase.
+3. Ejecuta `npm run dev`.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+La tienda queda disponible en `http://localhost:3000`.
 
-## Learn More
+## Base de datos
 
-To learn more about Next.js, take a look at the following resources:
+La primera migración está en
+`supabase/migrations/202609090001_initial_store.sql`. Incluye productos,
+variantes, categorías, imágenes, blog, clientes, pedidos y configuración, con
+políticas RLS para separar contenido público y administración.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Respaldo de Shopify
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Ejecuta `npm run export:shopify` mientras Shopify siga activo. Esto guarda una
+copia fechada de los productos y variantes públicos en `data/shopify`.
 
-## Deploy on Vercel
+Las imágenes utilizadas por la portada ya están dentro del repositorio para
+que la nueva página no dependa del CDN de Shopify.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Siguiente entrega
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Importador completo del catálogo a Supabase.
+- Rutas de catálogo y detalle de producto.
+- Carrito y checkout.
+- Panel administrativo protegido.
+- Migración de páginas y artículos.
+- Integración de pagos y pedidos.
+- Sitemap, datos estructurados y redirecciones desde Shopify.
