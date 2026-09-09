@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Menu, Search, ShoppingBag, UserRound } from "lucide-react";
 import { getSiteSection } from "@/lib/site-content";
+import { SiteHeader } from "@/components/site-header";
 
 const products = [
   { name: "Café Gourmet de Origen 400g", price: "$11.00 USD", image: "/images/cafe-gourmet-400g.png", slug: "cafe-gourmet-origen-400g" },
@@ -29,14 +29,7 @@ export default async function Home() {
   const [hero, story] = await Promise.all([getSiteSection("home.hero"), getSiteSection("home.story")]);
   return (
     <main>
-      <header className="header">
-        <a className="mobile-menu" href="#menu" aria-label="Abrir menú"><Menu size={24} /></a>
-        <Link className="logo" href="/" aria-label="Lojanías, inicio"><Image src="/images/logo-lojanias.png" alt="Lojanías Estación Café" width={100} height={100} priority /></Link>
-        <nav id="menu" aria-label="Navegación principal">
-          <Link href="/">Inicio</Link><Link href="/collections/all">Catálogo</Link><Link href="/pages/contact">Contacto</Link><Link href="/blogs/noticias">Blog</Link><Link href="/pages/menu-de-cafeteria">Menú Cafetería</Link><Link href="/pages/pedidos-mayoristas-y-eventos">Empresas y eventos</Link>
-        </nav>
-        <div className="header-actions"><a href="/search" aria-label="Buscar"><Search /></a><a href="/account" aria-label="Cuenta"><UserRound /></a><a href="/cart" aria-label="Carrito"><ShoppingBag /></a></div>
-      </header>
+      <SiteHeader />
 
       <section className="home-hero">
         <Image className="hero-image hero-desktop" src={hero.image} alt="Cafetería y café Lojanías" fill priority sizes="100vw" unoptimized={hero.image.startsWith("http")} />

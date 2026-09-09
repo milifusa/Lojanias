@@ -1,16 +1,52 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
-import { Menu, Search, ShoppingBag, UserRound } from "lucide-react";
+import { Menu, Search, ShoppingBag, UserRound, X } from "lucide-react";
+import { useEffect, useState } from "react";
+
+const links = [
+  ["Inicio", "/"],
+  ["Catálogo", "/collections/all"],
+  ["Contacto", "/pages/contact"],
+  ["Blog", "/blogs/noticias"],
+  ["Menú Cafetería", "/pages/menu-de-cafeteria"],
+  ["Empresas y eventos", "/pages/pedidos-mayoristas-y-eventos"],
+] as const;
 
 export function SiteHeader() {
-  return (
+  const [open, setOpen] = useState(false);
+
+  useEffect(() => {
+    if (!open) return;
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setOpen(false);
+    };
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", closeOnEscape);
+    return () => {
+      document.body.style.overflow = "";
+      window.removeEventListener("keydown", closeOnEscape);
+    };
+  }, [open]);
+
+  return <>
     <header className="header">
-      <a className="mobile-menu" href="#menu" aria-label="Abrir menú"><Menu size={24} /></a>
+      <button className="mobile-menu" type="button" aria-label="Abrir menú" aria-expanded={open} aria-controls="mobile-navigation" onClick={() => setOpen(true)}><Menu size={24} /></button>
       <Link className="logo" href="/" aria-label="Lojanías, inicio"><Image src="/images/logo-lojanias.png" alt="Lojanías Estación Café" width={100} height={100} priority /></Link>
-      <nav id="menu" aria-label="Navegación principal">
-        <Link href="/">Inicio</Link><Link href="/collections/all">Catálogo</Link><Link href="/pages/contact">Contacto</Link><Link href="/blogs/noticias">Blog</Link><Link href="/pages/menu-de-cafeteria">Menú Cafetería</Link><Link href="/pages/pedidos-mayoristas-y-eventos">Empresas y eventos</Link>
+      <nav className="desktop-navigation" aria-label="Navegación principal">
+        {links.map(([label, href]) => <Link href={href} key={href}>{label}</Link>)}
       </nav>
       <div className="header-actions"><Link href="/search" aria-label="Buscar"><Search /></Link><Link href="/account" aria-label="Cuenta"><UserRound /></Link><Link href="/cart" aria-label="Carrito"><ShoppingBag /></Link></div>
     </header>
-  );
+
+    {open && <div className="mobile-navigation-layer">
+      <button className="mobile-navigation-backdrop" type="button" aria-label="Cerrar menú" onClick={() => setOpen(false)} />
+      <aside className="mobile-navigation" id="mobile-navigation" aria-label="Menú principal">
+        <div className="mobile-navigation-heading"><Image src="/images/logo-lojanias.png" alt="Lojanías" width={84} height={84} /><button type="button" aria-label="Cerrar menú" onClick={() => setOpen(false)}><X /></button></div>
+        <nav>{links.map(([label, href]) => <Link href={href} key={href} onClick={() => setOpen(false)}>{label}<span>→</span></Link>)}</nav>
+        <div className="mobile-navigation-footer"><p>Café de Loja, tostado en origen.</p><a href="https://wa.me/593981949036">WhatsApp · +593 98 194 9036</a></div>
+      </aside>
+    </div>}
+  </>;
 }
