@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Menu, Search, ShoppingBag, UserRound, X } from "lucide-react";
 import { useEffect, useState } from "react";
+import { CART_UPDATED_EVENT, cartQuantity, readCart } from "@/lib/cart";
 
 const links = [
   ["Inicio", "/"],
@@ -16,6 +17,19 @@ const links = [
 
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
+  const [cartCount, setCartCount] = useState(0);
+
+  useEffect(() => {
+    const syncCart = () => setCartCount(cartQuantity(readCart()));
+    const timer = window.setTimeout(syncCart, 0);
+    window.addEventListener(CART_UPDATED_EVENT, syncCart);
+    window.addEventListener("storage", syncCart);
+    return () => {
+      window.clearTimeout(timer);
+      window.removeEventListener(CART_UPDATED_EVENT, syncCart);
+      window.removeEventListener("storage", syncCart);
+    };
+  }, []);
 
   useEffect(() => {
     if (!open) return;
@@ -37,7 +51,7 @@ export function SiteHeader() {
       <nav className="desktop-navigation" aria-label="Navegación principal">
         {links.map(([label, href]) => <Link href={href} key={href}>{label}</Link>)}
       </nav>
-      <div className="header-actions"><Link href="/search" aria-label="Buscar"><Search /></Link><Link href="/account" aria-label="Cuenta"><UserRound /></Link><Link href="/cart" aria-label="Carrito"><ShoppingBag /></Link></div>
+      <div className="header-actions"><Link href="/search" aria-label="Buscar"><Search /></Link><Link href="/account" aria-label="Cuenta"><UserRound /></Link><Link className="cart-icon-link" href="/cart" aria-label={`Carrito, ${cartCount} productos`}><ShoppingBag />{cartCount > 0 && <span className="cart-count">{cartCount > 99 ? "99+" : cartCount}</span>}</Link></div>
     </header>
 
     {open && <div className="mobile-navigation-layer">

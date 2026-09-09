@@ -27,7 +27,7 @@ clientes, pedidos, configuración, autenticación y políticas RLS.
 
 Después de crear el proyecto de Supabase:
 
-1. Ejecuta las tres migraciones en orden.
+1. Ejecuta las cuatro migraciones en orden.
 2. Crea el usuario administrador en Authentication.
 3. Asigna su perfil con `update public.profiles set role = 'admin' where id = '<ID>';`.
 4. Completa `.env.local` y ejecuta `npm run import:supabase`.
@@ -51,6 +51,7 @@ que la nueva página no dependa del CDN de Shopify.
 - Carrito local y rutas de contacto, menú, empresas, blog, búsqueda y cuenta.
 - Panel administrativo protegido con Supabase Auth.
 - Editor de productos, contenido, blog, biblioteca, pedidos y configuración.
+- Checkout con transferencia bancaria o pago al retirar, retiro programado y entrega.
 
 ## Pendiente antes de sustituir Shopify
 
