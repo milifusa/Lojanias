@@ -1,0 +1,501 @@
+[
+  {
+    "id": 8717552877729,
+    "title": "Aceite de Coco",
+    "handle": "aceite-de-coco",
+    "descriptionHtml": "<p>Aceite de coco disponible en varias presentaciones. Selecciona el tamaño antes de añadirlo al carrito.</p>",
+    "productType": "Accesorios",
+    "tags": [
+      "accesorios",
+      "menu"
+    ],
+    "image": "/images/products/aceite-de-coco.png",
+    "imageAlt": "Aceite de Coco",
+    "variants": [
+      {
+        "id": 46980154097825,
+        "title": "35 ml",
+        "price": "2.25",
+        "available": true,
+        "sku": "LOJ-ACO-035"
+      },
+      {
+        "id": 46980154130593,
+        "title": "125 ml",
+        "price": "6.00",
+        "available": true,
+        "sku": "LOJ-ACO-125"
+      },
+      {
+        "id": 46980154163361,
+        "title": "250 ml",
+        "price": "9.00",
+        "available": true,
+        "sku": "LOJ-ACO-250"
+      },
+      {
+        "id": 46980154196129,
+        "title": "700 ml",
+        "price": "17.00",
+        "available": true,
+        "sku": "LOJ-ACO-700"
+      },
+      {
+        "id": 46980154228897,
+        "title": "1000 ml",
+        "price": "24.00",
+        "available": true,
+        "sku": "LOJ-ACO-1000"
+      },
+      {
+        "id": 46980154261665,
+        "title": "2000 ml",
+        "price": "44.00",
+        "available": true,
+        "sku": "LOJ-ACO-2000"
+      },
+      {
+        "id": 46980154294433,
+        "title": "1 galón",
+        "price": "75.00",
+        "available": true,
+        "sku": "LOJ-ACO-GAL"
+      },
+      {
+        "id": 46980154327201,
+        "title": "4000 ml",
+        "price": "82.00",
+        "available": true,
+        "sku": "LOJ-ACO-4000"
+      }
+    ]
+  },
+  {
+    "id": 8372894826657,
+    "title": "Cafe",
+    "handle": "cafe",
+    "descriptionHtml": "<p>Café Lojanías tostado en origen. Estamos completando la información específica de esta presentación para que puedas elegirla con mayor precisión.</p><ul>\n<li>\n<strong>Peso:</strong> Por confirmar.</li>\n<li>\n<strong>Presentación:</strong> Por confirmar (grano o molido).</li>\n<li>\n<strong>Tipo de tueste:</strong> Por confirmar.</li>\n<li>\n<strong>Notas de sabor:</strong> Por confirmar para este lote.</li>\n<li>\n<strong>Origen:</strong> Por confirmar para este lote.</li>\n<li>\n<strong>Proceso:</strong> Por confirmar.</li>\n</ul><p><strong>Características generales de Lojanías:</strong> café 100% arábica de altura, seleccionado a mano y elaborado mediante un proceso artesanal familiar.</p><p>¿Necesitas confirmar estos datos antes de comprar? <a href=\"https://wa.me/593981949036\">Escríbenos por WhatsApp</a>.</p>",
+    "productType": "Café Lojanías",
+    "tags": [],
+    "image": "/images/products/cafe.png",
+    "imageAlt": "Cafe",
+    "variants": [
+      {
+        "id": 45524136722593,
+        "title": "Default Title",
+        "price": "2.50",
+        "available": true,
+        "sku": null
+      }
+    ]
+  },
+  {
+    "id": 8372893352097,
+    "title": "Cafe 400gr",
+    "handle": "cafe-400gr",
+    "descriptionHtml": "<p>Presentación de Café Lojanías de 400 g, tostado en origen. Estamos completando los datos específicos del lote.</p><ul>\n<li>\n<strong>Peso:</strong> 400 g.</li>\n<li>\n<strong>Presentación:</strong> Por confirmar (grano o molido).</li>\n<li>\n<strong>Tipo de tueste:</strong> Por confirmar.</li>\n<li>\n<strong>Notas de sabor:</strong> Por confirmar para este lote.</li>\n<li>\n<strong>Origen:</strong> Por confirmar para este lote.</li>\n<li>\n<strong>Proceso:</strong> Por confirmar.</li>\n</ul><p><strong>Características generales de Lojanías:</strong> café 100% arábica de altura, seleccionado a mano y elaborado mediante un proceso artesanal familiar.</p><p>¿Necesitas confirmar estos datos antes de comprar? <a href=\"https://wa.me/593981949036\">Escríbenos por WhatsApp</a>.</p>",
+    "productType": "Café Lojanías",
+    "tags": [],
+    "image": "/images/products/cafe-400gr.png",
+    "imageAlt": "Cafe 400gr",
+    "variants": [
+      {
+        "id": 45524114407585,
+        "title": "Default Title",
+        "price": "10.00",
+        "available": true,
+        "sku": null
+      }
+    ]
+  },
+  {
+    "id": 8717552386209,
+    "title": "Café Especial de 250g",
+    "handle": "cafe-especial-250g",
+    "descriptionHtml": "<p>Café Lojanías especial en presentación de 250 g. Café de altura seleccionado a mano y tostado en origen.</p><p>Tipo de tueste, notas de sabor, origen específico y proceso: por confirmar para el lote.</p>",
+    "productType": "Café Lojanías",
+    "tags": [
+      "café lojanías",
+      "menu"
+    ],
+    "image": "/images/products/cafe-especial-250g.webp",
+    "imageAlt": "Café Especial de 250g",
+    "variants": [
+      {
+        "id": 46980153606305,
+        "title": "Default Title",
+        "price": "3.00",
+        "available": true,
+        "sku": "LOJ-CAF-ESP-250"
+      }
+    ]
+  },
+  {
+    "id": 8717552353441,
+    "title": "Café Especial de 400g",
+    "handle": "cafe-especial-400g",
+    "descriptionHtml": "<p>Café Lojanías especial en presentación de 400 g. Café de altura seleccionado a mano y tostado en origen.</p><p>Tipo de tueste, notas de sabor, origen específico y proceso: por confirmar para el lote.</p>",
+    "productType": "Café Lojanías",
+    "tags": [
+      "café lojanías",
+      "menu"
+    ],
+    "image": "/images/products/cafe-especial-400g.png",
+    "imageAlt": "Café Especial de 400g",
+    "variants": [
+      {
+        "id": 46980153573537,
+        "title": "Default Title",
+        "price": "5.00",
+        "available": true,
+        "sku": "LOJ-CAF-ESP-400"
+      }
+    ]
+  },
+  {
+    "id": 8717552418977,
+    "title": "Café Gourmet de Origen 200g",
+    "handle": "cafe-gourmet-origen-200g",
+    "descriptionHtml": "<p>Café Lojanías gourmet de origen en presentación de 200 g. Café de altura seleccionado a mano y tostado en origen.</p><p>Tipo de tueste, notas de sabor, origen específico y proceso: por confirmar para el lote.</p>",
+    "productType": "Café Lojanías",
+    "tags": [
+      "café lojanías",
+      "menu"
+    ],
+    "image": "/images/products/cafe-gourmet-origen-200g.png",
+    "imageAlt": "Café Gourmet de Origen 200g",
+    "variants": [
+      {
+        "id": 46980153639073,
+        "title": "Default Title",
+        "price": "6.00",
+        "available": true,
+        "sku": "LOJ-CAF-GOU-200"
+      }
+    ]
+  },
+  {
+    "id": 8717552484513,
+    "title": "Café Gourmet de Origen 400g",
+    "handle": "cafe-gourmet-origen-400g",
+    "descriptionHtml": "<p>Café Lojanías gourmet de origen en presentación de 400 g. Café de altura seleccionado a mano y tostado en origen.</p><p>Tipo de tueste, notas de sabor, origen específico y proceso: por confirmar para el lote.</p>",
+    "productType": "Café Lojanías",
+    "tags": [
+      "café lojanías",
+      "menu"
+    ],
+    "image": "/images/products/cafe-gourmet-origen-400g.png",
+    "imageAlt": "Café Gourmet de Origen 400g",
+    "variants": [
+      {
+        "id": 46980153704609,
+        "title": "Default Title",
+        "price": "11.00",
+        "available": true,
+        "sku": "LOJ-CAF-GOU-400"
+      }
+    ]
+  },
+  {
+    "id": 8372869431457,
+    "title": "Café Lojanías (Especial)",
+    "handle": "cafe-lojanias-especial",
+    "descriptionHtml": "<p>Café Lojanías de categoría especial, tostado en origen. Estamos completando la información específica de esta presentación y de su lote.</p><ul>\n<li>\n<strong>Peso:</strong> Por confirmar.</li>\n<li>\n<strong>Presentación:</strong> Por confirmar (grano o molido).</li>\n<li>\n<strong>Tipo de tueste:</strong> Por confirmar.</li>\n<li>\n<strong>Notas de sabor:</strong> Por confirmar para este lote.</li>\n<li>\n<strong>Origen:</strong> Por confirmar para este lote.</li>\n<li>\n<strong>Proceso:</strong> Por confirmar.</li>\n</ul><p><strong>Características generales de Lojanías:</strong> café 100% arábica de altura, seleccionado a mano y elaborado mediante un proceso artesanal familiar.</p><p>¿Necesitas confirmar estos datos antes de comprar? <a href=\"https://wa.me/593981949036\">Escríbenos por WhatsApp</a>.</p>",
+    "productType": "Café Lojanías",
+    "tags": [],
+    "image": "/images/products/cafe-lojanias-especial.png",
+    "imageAlt": "Café Lojanías (Especial)",
+    "variants": [
+      {
+        "id": 45524004602017,
+        "title": "Default Title",
+        "price": "7.50",
+        "available": true,
+        "sku": null
+      }
+    ]
+  },
+  {
+    "id": 8372889256097,
+    "title": "Café molido 500gr",
+    "handle": "cafe-molido-500gr",
+    "descriptionHtml": "<p>Café Lojanías molido en presentación de 500 g, listo para preparar. Estamos completando los datos específicos del lote.</p><ul>\n<li>\n<strong>Peso:</strong> 500 g.</li>\n<li>\n<strong>Presentación:</strong> Molido.</li>\n<li>\n<strong>Tipo de tueste:</strong> Por confirmar.</li>\n<li>\n<strong>Notas de sabor:</strong> Por confirmar para este lote.</li>\n<li>\n<strong>Origen:</strong> Por confirmar para este lote.</li>\n<li>\n<strong>Proceso:</strong> Por confirmar.</li>\n</ul><p><strong>Características generales de Lojanías:</strong> café 100% arábica de altura, seleccionado a mano y elaborado mediante un proceso artesanal familiar.</p><p>¿Necesitas confirmar estos datos antes de comprar? <a href=\"https://wa.me/593981949036\">Escríbenos por WhatsApp</a>.</p>",
+    "productType": "Café Lojanías",
+    "tags": [],
+    "image": "/images/products/cafe-molido-500gr.png",
+    "imageAlt": "Café molido 500gr",
+    "variants": [
+      {
+        "id": 45524081508513,
+        "title": "Default Title",
+        "price": "3.50",
+        "available": true,
+        "sku": null
+      }
+    ]
+  },
+  {
+    "id": 8717552287905,
+    "title": "Café Tradicional de 200g",
+    "handle": "cafe-tradicional-200g",
+    "descriptionHtml": "<p>Café Lojanías tradicional en presentación de 200 g. Café de altura seleccionado a mano y tostado en origen.</p><p>Tipo de tueste, notas de sabor, origen específico y proceso: por confirmar para el lote.</p>",
+    "productType": "Café Lojanías",
+    "tags": [
+      "café lojanías",
+      "menu"
+    ],
+    "image": "/images/products/cafe-tradicional-200g.png",
+    "imageAlt": "Café Tradicional de 200g",
+    "variants": [
+      {
+        "id": 46980153508001,
+        "title": "Default Title",
+        "price": "1.75",
+        "available": true,
+        "sku": "LOJ-CAF-TRA-200"
+      }
+    ]
+  },
+  {
+    "id": 8717552320673,
+    "title": "Café Tradicional de 400g",
+    "handle": "cafe-tradicional-400g",
+    "descriptionHtml": "<p>Café Lojanías tradicional en presentación de 400 g. Café de altura seleccionado a mano y tostado en origen.</p><p>Tipo de tueste, notas de sabor, origen específico y proceso: por confirmar para el lote.</p>",
+    "productType": "Café Lojanías",
+    "tags": [
+      "café lojanías",
+      "menu"
+    ],
+    "image": "/images/products/cafe-tradicional-400g.png",
+    "imageAlt": "Café Tradicional de 400g",
+    "variants": [
+      {
+        "id": 46980153540769,
+        "title": "Default Title",
+        "price": "3.50",
+        "available": true,
+        "sku": "LOJ-CAF-TRA-400"
+      }
+    ]
+  },
+  {
+    "id": 8717552648353,
+    "title": "Empacado de Café por libra",
+    "handle": "empacado-cafe-libra",
+    "descriptionHtml": "<p>Servicio de empacado de café. Precio por libra. El empaque se prepara según el peso requerido por el cliente.</p>",
+    "productType": "Servicios de tostaduría",
+    "tags": [
+      "menu",
+      "servicios de tostaduría"
+    ],
+    "image": "/images/products/empacado-cafe-libra.png",
+    "imageAlt": "Empacado de Café por libra",
+    "variants": [
+      {
+        "id": 46980153868449,
+        "title": "Default Title",
+        "price": "0.15",
+        "available": true,
+        "sku": "LOJ-SRV-EMP-LB"
+      }
+    ]
+  },
+  {
+    "id": 8717552812193,
+    "title": "Filtro Normal",
+    "handle": "filtro-normal",
+    "descriptionHtml": "<p>Filtro normal para la preparación de café. Accesorio disponible en Lojanías.</p>",
+    "productType": "Accesorios",
+    "tags": [
+      "accesorios",
+      "menu"
+    ],
+    "image": "/images/products/filtro-normal.png",
+    "imageAlt": "Filtro Normal",
+    "variants": [
+      {
+        "id": 46980154032289,
+        "title": "Default Title",
+        "price": "3.00",
+        "available": true,
+        "sku": "LOJ-ACC-FIL-NOR"
+      }
+    ]
+  },
+  {
+    "id": 8717552746657,
+    "title": "Moka",
+    "handle": "moka",
+    "descriptionHtml": "<p>Cafetera Moka para preparar café. Accesorio disponible en Lojanías.</p>",
+    "productType": "Accesorios",
+    "tags": [
+      "accesorios",
+      "menu"
+    ],
+    "image": "/images/products/moka.png",
+    "imageAlt": "Moka",
+    "variants": [
+      {
+        "id": 46980153966753,
+        "title": "Default Title",
+        "price": "30.00",
+        "available": true,
+        "sku": "LOJ-ACC-MOKA"
+      }
+    ]
+  },
+  {
+    "id": 8717552615585,
+    "title": "Molido de Café por libra",
+    "handle": "molido-cafe-libra",
+    "descriptionHtml": "<p>Servicio de molido de café. Precio por libra. Molienda fina o gruesa, según el requerimiento del cliente.</p>",
+    "productType": "Servicios de tostaduría",
+    "tags": [
+      "menu",
+      "servicios de tostaduría"
+    ],
+    "image": "/images/products/molido-cafe-libra.png",
+    "imageAlt": "Molido de Café por libra",
+    "variants": [
+      {
+        "id": 46980153835681,
+        "title": "Default Title",
+        "price": "0.05",
+        "available": true,
+        "sku": "LOJ-SRV-MOL-LB"
+      }
+    ]
+  },
+  {
+    "id": 8717552844961,
+    "title": "Muchacho",
+    "handle": "muchacho",
+    "descriptionHtml": "<p>El Muchacho es el soporte tradicional utilizado en Loja para preparar café de talega. Su función es sostener el filtro de tela —conocido localmente como “chucho”— sobre la taza o el recipiente, facilitando una filtración estable y cómoda. Una pieza funcional que mantiene viva la cultura cafetera lojana y permite disfrutar en casa un método de preparación sencillo, artesanal y lleno de identidad.</p>",
+    "productType": "Accesorios",
+    "tags": [
+      "accesorios",
+      "menu"
+    ],
+    "image": "/images/products/muchacho.png",
+    "imageAlt": "Muchacho",
+    "variants": [
+      {
+        "id": 46980154065057,
+        "title": "Default Title",
+        "price": "25.00",
+        "available": true,
+        "sku": "LOJ-ACC-MUC"
+      }
+    ]
+  },
+  {
+    "id": 8717552681121,
+    "title": "Prensa Francesa 1 L",
+    "handle": "prensa-francesa-1l",
+    "descriptionHtml": "<p>Prensa francesa con capacidad de 1 litro. Accesorio disponible en Lojanías.</p>",
+    "productType": "Accesorios",
+    "tags": [
+      "accesorios",
+      "menu"
+    ],
+    "image": "/images/products/prensa-francesa-1l.png",
+    "imageAlt": "Prensa Francesa 1 L",
+    "variants": [
+      {
+        "id": 46980153901217,
+        "title": "Default Title",
+        "price": "14.00",
+        "available": true,
+        "sku": "LOJ-ACC-PRE-1L"
+      }
+    ]
+  },
+  {
+    "id": 8717552713889,
+    "title": "Prensa Francesa 600 ml",
+    "handle": "prensa-francesa-600ml",
+    "descriptionHtml": "<p>Prensa francesa con capacidad de 600 ml. Accesorio disponible en Lojanías.</p>",
+    "productType": "Accesorios",
+    "tags": [
+      "accesorios",
+      "menu"
+    ],
+    "image": "/images/products/prensa-francesa-600ml.png",
+    "imageAlt": "Prensa Francesa 600 ml",
+    "variants": [
+      {
+        "id": 46980153933985,
+        "title": "Default Title",
+        "price": "9.00",
+        "available": true,
+        "sku": "LOJ-ACC-PRE-600"
+      }
+    ]
+  },
+  {
+    "id": 8717552550049,
+    "title": "Tostado de Café por libra",
+    "handle": "tostado-cafe-libra",
+    "descriptionHtml": "<p>Servicio de tostado de café. Precio por libra. El cliente puede solicitar tueste bajo, medio o alto.</p>",
+    "productType": "Servicios de tostaduría",
+    "tags": [
+      "menu",
+      "servicios de tostaduría"
+    ],
+    "image": "/images/products/tostado-cafe-libra.png",
+    "imageAlt": "Tostado de Café por libra",
+    "variants": [
+      {
+        "id": 46980153770145,
+        "title": "Default Title",
+        "price": "0.30",
+        "available": true,
+        "sku": "LOJ-SRV-TOS-LB"
+      }
+    ]
+  },
+  {
+    "id": 8717552517281,
+    "title": "Trillado de Café por libra",
+    "handle": "trillado-cafe-libra",
+    "descriptionHtml": "<p>Servicio de trillado de café. Precio por libra.</p>",
+    "productType": "Servicios de tostaduría",
+    "tags": [
+      "menu",
+      "servicios de tostaduría"
+    ],
+    "image": "/images/products/trillado-cafe-libra.png",
+    "imageAlt": "Trillado de Café por libra",
+    "variants": [
+      {
+        "id": 46980153737377,
+        "title": "Default Title",
+        "price": "0.08",
+        "available": true,
+        "sku": "LOJ-SRV-TRI-LB"
+      }
+    ]
+  },
+  {
+    "id": 8717552779425,
+    "title": "V60 Hario",
+    "handle": "v60-hario",
+    "descriptionHtml": "<p>Método de preparación V60 Hario. Accesorio disponible en Lojanías.</p>",
+    "productType": "Accesorios",
+    "tags": [
+      "accesorios",
+      "menu"
+    ],
+    "image": "/images/products/v60-hario.png",
+    "imageAlt": "V60 Hario",
+    "variants": [
+      {
+        "id": 46980153999521,
+        "title": "Default Title",
+        "price": "49.00",
+        "available": true,
+        "sku": "LOJ-ACC-V60"
+      }
+    ]
+  }
+]

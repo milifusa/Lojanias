@@ -19,12 +19,22 @@ Shopify debe permanecer activo hasta validar catálogo, pedidos, pagos y SEO.
 
 La tienda queda disponible en `http://localhost:3000`.
 
-## Base de datos
+## Base de datos y administración
 
-La primera migración está en
-`supabase/migrations/202609090001_initial_store.sql`. Incluye productos,
-variantes, categorías, imágenes, blog, clientes, pedidos y configuración, con
-políticas RLS para separar contenido público y administración.
+Las migraciones de `supabase/migrations` incluyen productos, variantes,
+categorías, una imagen principal por producto, secciones del sitio, blog,
+clientes, pedidos, configuración, autenticación y políticas RLS.
+
+Después de crear el proyecto de Supabase:
+
+1. Ejecuta las tres migraciones en orden.
+2. Crea el usuario administrador en Authentication.
+3. Asigna su perfil con `update public.profiles set role = 'admin' where id = '<ID>';`.
+4. Completa `.env.local` y ejecuta `npm run import:supabase`.
+
+El acceso queda en `http://localhost:3000/admin/login`. Desde el panel se pueden
+editar productos, precio, inventario, fotografía principal, portada, páginas,
+artículos, imágenes, pedidos, datos del negocio y SEO.
 
 ## Respaldo de Shopify
 
@@ -34,12 +44,16 @@ copia fechada de los productos y variantes públicos en `data/shopify`.
 Las imágenes utilizadas por la portada ya están dentro del repositorio para
 que la nueva página no dependa del CDN de Shopify.
 
-## Siguiente entrega
+## Estado actual
 
-- Importador completo del catálogo a Supabase.
-- Rutas de catálogo y detalle de producto.
-- Carrito y checkout.
-- Panel administrativo protegido.
-- Migración de páginas y artículos.
+- Importador del catálogo y las 21 imágenes a Supabase.
+- Catálogo, categorías y 21 páginas de producto sin depender de Shopify.
+- Carrito local y rutas de contacto, menú, empresas, blog, búsqueda y cuenta.
+- Panel administrativo protegido con Supabase Auth.
+- Editor de productos, contenido, blog, biblioteca, pedidos y configuración.
+
+## Pendiente antes de sustituir Shopify
+
+- Conectar el proyecto real de Supabase y ejecutar la importación.
 - Integración de pagos y pedidos.
 - Sitemap, datos estructurados y redirecciones desde Shopify.
