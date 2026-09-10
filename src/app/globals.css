@@ -438,7 +438,9 @@ footer { background:#241712; color:#fff; }
 .admin-fields { display:grid; grid-template-columns:2fr 1fr 1fr; gap:16px; }
 .admin-form h2 { margin:28px 0 0; font-family:var(--font-barlow),"Barlow Condensed",sans-serif; font-size:34px; font-weight:600; text-transform:uppercase; }
 .admin-form small { margin-top:-12px; color:#766960; }
-.admin-upload { display:flex; gap:14px; margin-bottom:30px; padding:20px; background:#fff; }
+.admin-upload { display:flex; align-items:center; gap:14px; margin-bottom:10px; padding:20px; border:1px solid #e0d8d2; border-radius:12px; background:#fff; }
+.admin-upload > div { display:grid; gap:3px; min-width:210px; }
+.admin-upload > div small { color:#7b6e66; line-height:1.4; }
 .admin-upload input { flex:1; padding:12px; border:1px solid #d5cbc5; }
 .admin-media-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:15px; }
 .admin-media-grid article { min-width:0; padding:12px; background:#fff; }
@@ -450,6 +452,10 @@ footer { background:#241712; color:#fff; }
 .admin-table > div,.admin-table > a { display:grid; grid-template-columns:90px 1fr 160px 140px; gap:20px; padding:17px 20px; border-bottom:1px solid #ece6e2; }
 .admin-table .admin-table-head { background:#2c1b15; color:#fff; font-size:11px; font-weight:900; text-transform:uppercase; }
 .admin-table em { color:var(--wine); font-style:normal; text-transform:uppercase; }
+.admin-order-status { justify-self:start; display:inline-flex; padding:7px 10px; border-radius:999px; background:#fff2d8; color:#78520a!important; font-size:10px; font-weight:900; }
+.admin-order-status--paid,.admin-order-status--ready,.admin-order-status--completed { background:#e8f5e9; color:#2d6734!important; }
+.admin-order-status--cancelled { background:#ecebea; color:#615c58!important; }
+.admin-metrics--orders { grid-template-columns:repeat(2,minmax(190px,260px)); }
 .admin-table b { text-align:right; }
 .admin-table span small { display:block; margin-top:4px; color:#867970; font-size:10px; text-transform:uppercase; }
 .admin-help { margin-top:-12px; color:#71645d; }
@@ -589,6 +595,7 @@ footer { background:#241712; color:#fff; }
   .admin-table > div,.admin-table > a { grid-template-columns:1fr; }
   .admin-table .admin-table-head { display:none; }
   .admin-table b { text-align:left; }
+  .admin-upload { align-items:stretch; flex-direction:column; }
 }
 
 @media(prefers-reduced-motion:reduce) { html{scroll-behavior:auto} *{transition:none!important} }
