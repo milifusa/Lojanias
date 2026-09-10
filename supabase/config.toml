@@ -1,8 +1,8 @@
 project_id = "lojanias-web"
 
 [auth]
-additional_redirect_urls = ["https://lojanias.vercel.app/admin/activate", "http://localhost:3000/admin/activate"]
-site_url = "https://lojanias.vercel.app"
+additional_redirect_urls = ["https://lojanias.com/admin/activate", "https://www.lojanias.com/admin/activate", "https://lojanias.vercel.app/admin/activate", "http://localhost:3000/admin/activate"]
+site_url = "https://lojanias.com"
 
 [auth.email]
 enable_confirmations = true

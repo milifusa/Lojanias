@@ -18,9 +18,22 @@ export function AdminActivationForm() {
     let active = true;
 
     async function prepareSession() {
+      const hash = new URLSearchParams(window.location.hash.slice(1));
+      const accessToken = hash.get("access_token");
+      const refreshToken = hash.get("refresh_token");
       const code = searchParams.get("code");
 
-      if (code) {
+      if (accessToken && refreshToken) {
+        const { error } = await supabase.auth.setSession({
+          access_token: accessToken,
+          refresh_token: refreshToken,
+        });
+        window.history.replaceState(null, "", `${window.location.pathname}${window.location.search}`);
+        if (error && active) {
+          setMessage("El enlace de invitación no es válido o ya venció. Solicita uno nuevo.");
+          return;
+        }
+      } else if (code) {
         const { error } = await supabase.auth.exchangeCodeForSession(code);
         if (error && active) {
           setMessage("El enlace de invitación no es válido o ya venció. Solicita uno nuevo.");
