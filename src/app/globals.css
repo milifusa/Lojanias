@@ -345,6 +345,8 @@ footer { background:#241712; color:#fff; }
 .admin-login-card label,.admin-form label { display:grid; gap:7px; font-size:12px; font-weight:800; text-transform:uppercase; }
 .admin-login-card input,.admin-form input,.admin-form textarea,.admin-form select { width:100%; border:1px solid #cfc5bf; padding:13px; background:#fff; color:#000; font:inherit; text-transform:none; }
 .admin-login-card button,.admin-form button { min-height:52px; border:0; background:var(--wine); color:#fff; font-weight:900; text-transform:uppercase; }
+.admin-login-card .admin-recovery-button { min-height:42px; border:1px solid #cfc5bf; background:#fff; color:var(--wine); }
+.admin-login-card .admin-recovery-button:hover { background:#f7f1ed; }
 .admin-login-card > a { display:block; margin-top:22px; color:#665951; text-align:center; }
 .login-message { padding:12px; background:#fff1e9; color:#85251d; font-size:13px; line-height:1.45; }
 .admin-shell { min-height:100vh; padding:50px max(28px,calc((100vw - 1180px)/2)); background:#f4f0ed; color:#241b17; }

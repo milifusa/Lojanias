@@ -12,7 +12,7 @@ export function AdminActivationForm() {
   const supabase = useMemo(() => createClient(), []);
   const [ready, setReady] = useState(false);
   const [loading, setLoading] = useState(false);
-  const [message, setMessage] = useState("Validando tu invitación...");
+  const [message, setMessage] = useState("Validando tu enlace seguro...");
 
   useEffect(() => {
     let active = true;
@@ -30,13 +30,13 @@ export function AdminActivationForm() {
         });
         window.history.replaceState(null, "", `${window.location.pathname}${window.location.search}`);
         if (error && active) {
-          setMessage("El enlace de invitación no es válido o ya venció. Solicita uno nuevo.");
+          setMessage("El enlace no es válido o ya venció. Solicita uno nuevo.");
           return;
         }
       } else if (code) {
         const { error } = await supabase.auth.exchangeCodeForSession(code);
         if (error && active) {
-          setMessage("El enlace de invitación no es válido o ya venció. Solicita uno nuevo.");
+          setMessage("El enlace no es válido o ya venció. Solicita uno nuevo.");
           return;
         }
       }
@@ -45,7 +45,7 @@ export function AdminActivationForm() {
       if (!active) return;
 
       if (error || !data.session) {
-        setMessage("El enlace de invitación no es válido o ya venció. Solicita uno nuevo.");
+        setMessage("El enlace no es válido o ya venció. Solicita uno nuevo.");
         return;
       }
 
@@ -105,7 +105,7 @@ export function AdminActivationForm() {
       <div className="admin-login-card">
         <Image src="/images/logo-lojanias.png" alt="Lojanías" width={120} height={120} priority />
         <p>Administración</p>
-        <h1>Activa tu acceso</h1>
+        <h1>Define tu contraseña</h1>
         {ready ? (
           <form onSubmit={submit}>
             <label>
@@ -117,7 +117,7 @@ export function AdminActivationForm() {
               <input name="confirmation" type="password" minLength={8} required autoComplete="new-password" />
             </label>
             {message && <div className="login-message">{message}</div>}
-            <button disabled={loading}>{loading ? "Guardando..." : "Activar cuenta"}</button>
+            <button disabled={loading}>{loading ? "Guardando..." : "Guardar contraseña"}</button>
           </form>
         ) : (
           <div className="login-message">{message}</div>
