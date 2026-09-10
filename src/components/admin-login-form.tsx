@@ -9,7 +9,7 @@ import { createClient } from "@/lib/supabase/browser";
 export function AdminLoginForm() {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const [message,setMessage] = useState(searchParams.get("setup") === "required" ? "Primero debemos conectar el proyecto de Supabase para activar el acceso." : searchParams.get("error") === "unauthorized" ? "Esta cuenta no tiene permisos administrativos." : "");
+  const [message,setMessage] = useState(searchParams.get("setup") === "required" ? "Primero debemos conectar el proyecto de Supabase para activar el acceso." : searchParams.get("error") === "unauthorized" ? "Esta cuenta no tiene permisos administrativos." : searchParams.get("activated") === "true" ? "Tu acceso quedó activado. Ya puedes iniciar sesión." : "");
   const [loading,setLoading] = useState(false);
   async function submit(event:FormEvent<HTMLFormElement>) {
     event.preventDefault(); setLoading(true); setMessage("");
