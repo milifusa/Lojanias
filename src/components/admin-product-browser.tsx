@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Search } from "lucide-react";
 import { useMemo, useState } from "react";
+import { getCatalogSection } from "@/lib/catalog-placement";
 
 export type AdminProductItem = {
   id: string;
@@ -96,7 +97,7 @@ export function AdminProductBrowser({ products }: { products: AdminProductItem[]
                 </div>
                 <div>
                   <strong>{product.name}</strong>
-                  <span>{product.productType || "Sin categoría"}</span>
+                  <span>{getCatalogSection(product.productType) === "roastery" ? "Tostaduría" : `Productos · ${product.productType || "Sin categoría"}`}</span>
                   <small>Actualizado {new Date(product.updatedAt).toLocaleDateString("es-EC", { day: "numeric", month: "short", year: "numeric" })}</small>
                 </div>
               </div>

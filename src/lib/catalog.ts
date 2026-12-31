@@ -1,5 +1,6 @@
 import catalogData from "../../data/catalog.json";
 import { createPublicClient } from "@/lib/supabase/public";
+import { getCatalogSection } from "@/lib/catalog-placement";
 
 export type ProductVariant = {
   id: number;
@@ -44,7 +45,7 @@ export const categoryDetails = {
 export type CategorySlug = keyof typeof categoryDetails;
 
 export function isRoasteryService(product: Product) {
-  return product.productType.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLocaleLowerCase("es").trim() === "servicios de tostaduria";
+  return getCatalogSection(product.productType) === "roastery";
 }
 
 export function getProduct(handle: string) {
