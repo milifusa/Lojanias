@@ -616,4 +616,15 @@ footer { background:#241712; color:#fff; }
   .admin-upload { align-items:stretch; flex-direction:column; }
 }
 
+.live-sync-banner { position:fixed; z-index:90; left:24px; bottom:24px; width:min(420px,calc(100% - 96px)); display:grid; gap:14px; padding:18px 20px; border:1px solid #d9cec7; border-left:4px solid var(--wine); border-radius:12px; background:#fff; color:var(--ink); box-shadow:0 18px 44px rgba(36,21,16,.22); }
+.live-sync-banner strong { display:block; font-family:var(--font-barlow),"Barlow Condensed",sans-serif; font-size:21px; font-weight:600; line-height:1.1; text-transform:uppercase; }
+.live-sync-banner p { margin:5px 0 0; color:#5d514c; font-size:13px; line-height:1.45; }
+.live-sync-actions { display:flex; flex-wrap:wrap; gap:10px; }
+.live-sync-actions button { min-height:40px; padding:8px 16px; border-radius:8px; font-size:13px; font-weight:800; cursor:pointer; }
+.live-sync-primary { border:0; background:var(--wine); color:#fff; }
+.live-sync-primary:hover { background:var(--wine-dark); }
+.live-sync-dismiss { border:1px solid #cfc5bf; background:#fff; color:#5d514c; }
+.live-sync-dismiss:hover { background:var(--cream); }
+@media(max-width:749px) { .live-sync-banner { left:14px; right:14px; bottom:84px; width:auto; } }
+
 @media(prefers-reduced-motion:reduce) { html{scroll-behavior:auto} *{transition:none!important} }

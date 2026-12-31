@@ -76,12 +76,32 @@ try {
     await new Promise(resolve => setTimeout(resolve, 200));
   }
   assert.ok(ready, 'Production server must start');
+  async function liveStatus() {
+    const response = await fetch(base + '/api/live-status');
+    assert.equal(response.status, 200, '/api/live-status status');
+    assert.ok(response.headers.get('cache-control')?.includes('no-store'), '/api/live-status must not be cached');
+    const json = await response.json();
+    assert.equal(typeof json.version, 'string', '/api/live-status version');
+    assert.ok(json.version.length > 0, '/api/live-status non-empty version');
+    return json;
+  }
+  const initialLive = await liveStatus();
+  assert.match(initialLive.catalogVersion, /^[a-f0-9]{64}$/, 'catalogVersion is a SHA-256 fingerprint');
+  const repeatedLive = await liveStatus();
+  assert.deepEqual(repeatedLive, initialLive, 'unchanged catalog keeps the same live fingerprint');
+  const draftBefore = initialLive.catalogVersion;
+  records[2] = {...records[2], name: 'Café Borrador Editado'};
+  assert.equal((await liveStatus()).catalogVersion, draftBefore, 'draft edits must not trigger storefront reloads');
+  console.log('PASS: /api/live-status exposes stable uncached version and ignores draft edits');
+
   const listingRoutes = ['/', '/collections/all', '/collections/cafe-lojanias', '/search'];
   async function page(path) {
     const response = await fetch(base + path);
     const html = (await response.text()).replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '');
     return {response, html};
   }
+  const homeRaw = await (await fetch(base + '/')).text();
+  assert.ok(homeRaw.includes(initialLive.version), 'SSR layout version must match /api/live-status version');
   for (const route of [...listingRoutes, '/products/cafe-verificacion']) {
     const {response, html} = await page(route);
     assert.equal(response.status, 200, route);
@@ -105,12 +125,17 @@ try {
   }
   records[6].status = 'archived';
   assert.ok(!(await page('/collections/servicios-de-tostaduria')).html.includes(serviceNames[3]), 'Archived services stay hidden');
+  const afterArchiveLive = await liveStatus();
+  assert.equal(afterArchiveLive.version, initialLive.version, 'data edits keep app version stable');
+  assert.notEqual(afterArchiveLive.catalogVersion, initialLive.catalogVersion, 'archiving updates catalogVersion');
   console.log('PASS: products and roastery services are separated, including normalized categories and archived services');
 
   records[0].product_type = getProductTypeFromFormData(placementForm('roastery', records[0].product_type));
   assert.ok(!(await page('/collections/all')).html.includes(records[0].name), 'Moving to roastery removes the product from Products');
   assert.ok(!(await page('/collections/cafe-lojanias')).html.includes(records[0].name), 'Moving to roastery removes the coffee category');
   assert.ok((await page('/collections/servicios-de-tostaduria')).html.includes(records[0].name), 'Moving to roastery adds the service');
+  const afterMoveLive = await liveStatus();
+  assert.notEqual(afterMoveLive.catalogVersion, afterArchiveLive.catalogVersion, 'placement edits update catalogVersion');
   records[0].product_type = getProductTypeFromFormData(placementForm('products', 'Café Lojanías'));
   assert.ok((await page('/collections/all')).html.includes(records[0].name), 'Moving back to Products restores the product');
   assert.ok(!(await page('/collections/servicios-de-tostaduria')).html.includes(records[0].name), 'Moving back removes the service');
@@ -119,6 +144,8 @@ try {
   records[0] = {...records[0], name: 'Café Verificación Actualizado', slug: 'cafe-renombrado-verificacion',
     product_variants: [{...records[0].product_variants[0], price_cents: 900}],
     product_media: [{storage_path: 'products/foto-actualizada.jpg', alt_text: 'Foto Actualizada', position: 0}]};
+  const afterEditLive = await liveStatus();
+  assert.notEqual(afterEditLive.catalogVersion, afterMoveLive.catalogVersion, 'product edits update catalogVersion');
   for (const route of [...listingRoutes, '/products/cafe-renombrado-verificacion']) {
     const {response, html} = await page(route);
     assert.equal(response.status, 200, route);
@@ -144,9 +171,12 @@ try {
   }
   console.log('PASS: archived products stay hidden, including an entirely empty catalog');
   failProducts = true;
+  const failedLive = await liveStatus();
+  assert.equal(failedLive.version, initialLive.version, 'backend error still returns deployment version');
+  assert.equal(failedLive.catalogVersion, null, 'backend error returns null catalogVersion instead of triggering reload loops');
   const {html} = await page('/collections/all');
   assert.ok(!html.includes('Café Gourmet de Origen 400g'), 'A backend failure must not publish outdated fallback prices');
-  console.log('PASS: backend failures never restore outdated product data');
+  console.log('PASS: backend failures never restore outdated product data or loop live sync');
 } finally {
   if (app) {
     app.kill('SIGTERM');

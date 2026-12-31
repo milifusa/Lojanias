@@ -5,6 +5,8 @@ import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { getPublishedBlogPosts } from "@/lib/content";
 
+export const dynamic = "force-dynamic";
+
 export const metadata = { title:"Noticias", description:"Historias, preparación y cultura de café de Loja por Lojanías." };
 
 export default async function BlogPage() {

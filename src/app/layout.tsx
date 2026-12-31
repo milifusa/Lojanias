@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { Barlow_Condensed, Inter } from "next/font/google";
+import { LiveSync } from "@/components/live-sync";
+import { getAppVersion } from "@/lib/live-sync";
 import "./globals.css";
 
 const inter = Inter({
@@ -32,7 +34,10 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="es-EC" className={`${inter.variable} ${barlowCondensed.variable}`}>
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">
+        {children}
+        <LiveSync initialVersion={getAppVersion()} />
+      </body>
     </html>
   );
 }
