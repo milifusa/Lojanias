@@ -97,9 +97,9 @@ export async function getCatalogProducts() {
   const supabase = createPublicClient();
   if (!supabase) return products;
   const { data, error } = await supabase.from("products").select("id,name,slug,description,product_type,product_variants(id,name,price_cents,is_available,sku),product_media(storage_path,alt_text,position)").eq("status", "active").order("name");
-  if (error || !data?.length) return products;
+  if (error) throw new Error("No se pudo cargar el catálogo actualizado.");
   const imageUrl = (path: string) => supabase.storage.from("catalog-media").getPublicUrl(path).data.publicUrl;
-  return (data as DatabaseProduct[]).map((product) => mapDatabaseProduct(product, imageUrl));
+  return ((data ?? []) as DatabaseProduct[]).map((product) => mapDatabaseProduct(product, imageUrl));
 }
 
 export async function getCatalogProduct(handle: string) {

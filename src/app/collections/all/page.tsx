@@ -6,6 +6,8 @@ import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { categoryDetails, getCatalogProducts } from "@/lib/catalog";
 
+export const dynamic = "force-dynamic";
+
 export const metadata = {
   title: "Productos",
   description: "Catálogo de café, accesorios y servicios de tostaduría Lojanías.",
