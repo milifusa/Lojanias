@@ -3,6 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { requireAdmin } from "@/lib/require-admin";
+import { getProductTypeFromFormData } from "@/lib/catalog-placement";
 
 function refreshCatalog() {
   revalidatePath("/");
@@ -22,7 +23,7 @@ export async function updateProduct(formData:FormData) {
     name:String(formData.get("name")), slug,
     short_description:String(formData.get("short_description") ?? ""),
     description:String(formData.get("description") ?? ""),
-    product_type:String(formData.get("product_type") ?? ""),
+    product_type:getProductTypeFromFormData(formData),
     status:String(formData.get("status")),
     featured:formData.get("featured") === "on",
     seo_title:String(formData.get("seo_title") ?? ""),
@@ -62,7 +63,7 @@ export async function createProduct(formData:FormData) {
     name:String(formData.get("name")),slug,
     short_description:String(formData.get("short_description") ?? ""),
     description:String(formData.get("description") ?? ""),
-    product_type:String(formData.get("product_type") ?? ""),
+    product_type:getProductTypeFromFormData(formData),
     status:String(formData.get("status") ?? "draft"),
     featured:formData.get("featured") === "on",
     seo_title:String(formData.get("seo_title") ?? ""),

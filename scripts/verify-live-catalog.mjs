@@ -2,8 +2,27 @@ import assert from 'node:assert/strict';
 import http from 'node:http';
 import { spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import { readFile } from 'node:fs/promises';
+import ts from 'typescript';
 
 const cwd = fileURLToPath(new URL('..', import.meta.url));
+const placementSource = await readFile(new URL('../src/lib/catalog-placement.ts', import.meta.url), 'utf8');
+const placementModule = ts.transpileModule(placementSource, {compilerOptions: {module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022}}).outputText;
+const {getCatalogSection, getProductTypeFromFormData} = await import('data:text/javascript;base64,' + Buffer.from(placementModule).toString('base64'));
+const placementForm = (section, category) => {
+  const form = new FormData();
+  if (section !== null) form.set('catalog_section', section);
+  if (category !== undefined) form.set('product_type', category);
+  return form;
+};
+assert.equal(getProductTypeFromFormData(placementForm('products', 'Accesorios')), 'Accesorios');
+assert.equal(getProductTypeFromFormData(placementForm('products', 'Categoría existente')), 'Categoría existente');
+assert.equal(getProductTypeFromFormData(placementForm('roastery', 'Accesorios')), 'Servicios de tostaduría');
+assert.equal(getProductTypeFromFormData(placementForm(null, 'Café Lojanías')), 'Café Lojanías');
+assert.equal(getCatalogSection(' SERVICIOS DE TOSTADURIA '), 'roastery');
+assert.throws(() => getProductTypeFromFormData(placementForm('products', 'Servicios de tostaduría')));
+assert.throws(() => getProductTypeFromFormData(placementForm('invalid', 'Café Lojanías')));
+console.log('PASS: administrator placement is validated and preserves product subcategories');
 const fixture = (id, name, slug, type, price, status = 'active') => ({
   id: `${id.repeat(8)}-0000-0000-0000-000000000000`, name, slug,
   description: '<p>Café de prueba para verificación local.</p>',
@@ -87,6 +106,15 @@ try {
   records[6].status = 'archived';
   assert.ok(!(await page('/collections/servicios-de-tostaduria')).html.includes(serviceNames[3]), 'Archived services stay hidden');
   console.log('PASS: products and roastery services are separated, including normalized categories and archived services');
+
+  records[0].product_type = getProductTypeFromFormData(placementForm('roastery', records[0].product_type));
+  assert.ok(!(await page('/collections/all')).html.includes(records[0].name), 'Moving to roastery removes the product from Products');
+  assert.ok(!(await page('/collections/cafe-lojanias')).html.includes(records[0].name), 'Moving to roastery removes the coffee category');
+  assert.ok((await page('/collections/servicios-de-tostaduria')).html.includes(records[0].name), 'Moving to roastery adds the service');
+  records[0].product_type = getProductTypeFromFormData(placementForm('products', 'Café Lojanías'));
+  assert.ok((await page('/collections/all')).html.includes(records[0].name), 'Moving back to Products restores the product');
+  assert.ok(!(await page('/collections/servicios-de-tostaduria')).html.includes(records[0].name), 'Moving back removes the service');
+  console.log('PASS: administrator placement moves records between public Products and Roastery views');
 
   records[0] = {...records[0], name: 'Café Verificación Actualizado', slug: 'cafe-renombrado-verificacion',
     product_variants: [{...records[0].product_variants[0], price_cents: 900}],

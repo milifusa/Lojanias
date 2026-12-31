@@ -27,6 +27,8 @@ La prueba comprueba cambios de nombre, precio, fotografía y dirección sin reco
 
 El menú Catálogo separa Productos (cafés y accesorios) de Servicios de tostaduría (tostado, molido, trillado y enfundado/empacado). La categoría del administrador determina dónde aparece cada registro y se conserva su estado de publicación.
 
+Al crear o editar un registro, el selector **Mostrar en** permite elegir **Productos** o **Tostaduría**. En Productos se conserva la categoría Café Lojanías, Accesorios o la categoría existente. El listado del administrador indica la ubicación de cada registro. Esta elección utiliza el campo de categoría actual, sin migraciones ni cambios masivos de datos.
+
 ## Base de datos y administración
 
 Las migraciones de `supabase/migrations` incluyen productos, variantes,
