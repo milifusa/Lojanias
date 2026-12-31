@@ -36,12 +36,16 @@ export const categoryDetails = {
   },
   "servicios-de-tostaduria": {
     title: "Servicios de tostaduría",
-    description: "Trillado, tostado, molienda y empacado para productores y negocios.",
+    description: "Tostado, molido, trillado y enfundado de café para productores y negocios.",
     image: "/images/servicios-tostaduria.jpg",
   },
 } as const;
 
 export type CategorySlug = keyof typeof categoryDetails;
+
+export function isRoasteryService(product: Product) {
+  return product.productType.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLocaleLowerCase("es").trim() === "servicios de tostaduria";
+}
 
 export function getProduct(handle: string) {
   return products.find((product) => product.handle === handle);

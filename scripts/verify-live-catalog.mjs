@@ -15,6 +15,10 @@ let records = [
   fixture('1', 'Café Verificación Inicial', 'cafe-verificacion', 'Café Lojanías', 700),
   fixture('2', 'Accesorio Verificación', 'accesorio-verificacion', 'Accesorios', 250),
   fixture('3', 'Café Borrador Oculto', 'cafe-oculto', 'Café Lojanías', 300, 'draft'),
+  fixture('4', 'Tostado de Café por libra', 'tostado-verificacion', 'Servicios de tostaduría', 30),
+  fixture('5', 'Molido de Café por libra', 'molido-verificacion', 'Servicios de tostaduría', 5),
+  fixture('6', 'Empacado de Café por libra', 'empacado-verificacion', 'Servicios de tostaduría', 15),
+  fixture('7', 'Trillado de Café por libra', 'trillado-verificacion', 'SERVICIOS DE TOSTADURIA', 8),
 ];
 let failProducts = false;
 const backend = http.createServer((req, res) => {
@@ -69,6 +73,21 @@ try {
   }
   console.log('PASS: production listings, search, homepage and product detail use current published data');
 
+  const serviceNames = records.slice(3).map(p => p.name);
+  const productCatalog = await page('/collections/all');
+  const serviceCatalog = await page('/collections/servicios-de-tostaduria');
+  assert.equal(serviceCatalog.response.status, 200, 'Roastery service catalog');
+  assert.ok(productCatalog.html.includes('Accesorio Verificación'), 'Products include accessories');
+  assert.ok(!serviceCatalog.html.includes('Café Verificación Inicial'), 'Coffee products are separate from services');
+  assert.ok(!serviceCatalog.html.includes('Accesorio Verificación'), 'Accessories are separate from services');
+  for (const name of serviceNames) {
+    assert.ok(serviceCatalog.html.includes(name), 'Service is listed: ' + name);
+    assert.ok(!productCatalog.html.includes(name), 'Service is excluded from products: ' + name);
+  }
+  records[6].status = 'archived';
+  assert.ok(!(await page('/collections/servicios-de-tostaduria')).html.includes(serviceNames[3]), 'Archived services stay hidden');
+  console.log('PASS: products and roastery services are separated, including normalized categories and archived services');
+
   records[0] = {...records[0], name: 'Café Verificación Actualizado', slug: 'cafe-renombrado-verificacion',
     product_variants: [{...records[0].product_variants[0], price_cents: 900}],
     product_media: [{storage_path: 'products/foto-actualizada.jpg', alt_text: 'Foto Actualizada', position: 0}]};
@@ -89,7 +108,7 @@ try {
     assert.ok(!html.includes('Café Verificación Actualizado'), route + ' removes archived product');
   }
   assert.equal((await page('/products/cafe-renombrado-verificacion')).response.status, 404, 'Archived product is unavailable');
-  records[1].status = 'archived';
+  records = records.map(p => ({...p, status: 'archived'}));
   for (const route of listingRoutes) {
     const {html} = await page(route);
     assert.ok(!html.includes('Accesorio Verificación'), route + ' empty catalog');

@@ -4,17 +4,17 @@ import { CatalogProductCard } from "@/components/catalog-product-card";
 import { InnerHero } from "@/components/inner-hero";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
-import { categoryDetails, getCatalogProducts } from "@/lib/catalog";
+import { categoryDetails, getCatalogProducts, isRoasteryService } from "@/lib/catalog";
 
 export const dynamic = "force-dynamic";
 
 export const metadata = {
   title: "Productos",
-  description: "Catálogo de café, accesorios y servicios de tostaduría Lojanías.",
+  description: "Catálogo de café y accesorios Lojanías.",
 };
 
 export default async function CatalogPage() {
-  const products = await getCatalogProducts();
+  const products = (await getCatalogProducts()).filter((product) => !isRoasteryService(product));
   return (
     <main>
       <SiteHeader />
@@ -22,7 +22,7 @@ export default async function CatalogPage() {
       <section className="catalog-page page-width">
         <h2>Compra por categoría</h2>
         <div className="catalog-categories">
-          {Object.entries(categoryDetails).map(([slug, category]) => (
+          {Object.entries(categoryDetails).filter(([slug]) => slug !== "servicios-de-tostaduria").map(([slug, category]) => (
             <Link href={`/collections/${slug}`} key={slug}>
               <span>{category.title}</span>
               <div><Image src={category.image} alt={category.title} fill sizes="33vw" /></div>
