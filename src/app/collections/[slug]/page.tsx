@@ -5,6 +5,8 @@ import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { categoryDetails, getCatalogProductsByCategory, type CategorySlug } from "@/lib/catalog";
 
+export const dynamic = "force-dynamic";
+
 export function generateStaticParams() {
   return Object.keys(categoryDetails).map((slug) => ({ slug }));
 }

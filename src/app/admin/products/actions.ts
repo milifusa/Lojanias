@@ -4,6 +4,16 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { requireAdmin } from "@/lib/require-admin";
 
+function refreshCatalog() {
+  revalidatePath("/");
+  revalidatePath("/collections/all");
+  revalidatePath("/collections/[slug]", "page");
+  revalidatePath("/products/[slug]", "page");
+  revalidatePath("/search");
+  revalidatePath("/admin");
+  revalidatePath("/admin/products");
+}
+
 export async function updateProduct(formData:FormData) {
   const {supabase}=await requireAdmin();
   const id=String(formData.get("id"));
@@ -41,7 +51,7 @@ export async function updateProduct(formData:FormData) {
     : await supabase.from("product_variants").insert({...variantPayload,product_id:id});
   if(variantResult.error) throw new Error(variantResult.error.message);
   revalidatePath(`/admin/products/${id}`);
-  revalidatePath(`/products/${slug}`);
+  refreshCatalog();
   redirect("/admin/products");
 }
 
@@ -62,6 +72,6 @@ export async function createProduct(formData:FormData) {
   const priceCents=Math.max(0,Math.round(Number(formData.get("price") ?? 0)*100));
   const {error:variantError}=await supabase.from("product_variants").insert({product_id:product.id,name:"Presentación única",price_cents:priceCents,stock:0,is_available:true});
   if(variantError) throw new Error(variantError.message);
-  revalidatePath("/collections/all");
+  refreshCatalog();
   redirect(`/admin/products/${product.id}`);
 }

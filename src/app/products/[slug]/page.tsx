@@ -6,6 +6,8 @@ import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { formatPrice, getCatalogProduct, products } from "@/lib/catalog";
 
+export const dynamic = "force-dynamic";
+
 export function generateStaticParams() {
   return products.map((product) => ({ slug: product.handle }));
 }

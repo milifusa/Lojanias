@@ -1,0 +1,128 @@
+import assert from 'node:assert/strict';
+import http from 'node:http';
+import { spawn } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+
+const cwd = fileURLToPath(new URL('..', import.meta.url));
+const fixture = (id, name, slug, type, price, status = 'active') => ({
+  id: `${id.repeat(8)}-0000-0000-0000-000000000000`, name, slug,
+  description: '<p>Café de prueba para verificación local.</p>',
+  product_type: type, status,
+  product_variants: [{id: `${id.repeat(8)}-1111-1111-1111-111111111111`, name: '400g', price_cents: price, is_available: true, sku: null}],
+  product_media: [{storage_path: `products/${slug}.jpg`, alt_text: name, position: 0}],
+});
+let records = [
+  fixture('1', 'Café Verificación Inicial', 'cafe-verificacion', 'Café Lojanías', 700),
+  fixture('2', 'Accesorio Verificación', 'accesorio-verificacion', 'Accesorios', 250),
+  fixture('3', 'Café Borrador Oculto', 'cafe-oculto', 'Café Lojanías', 300, 'draft'),
+  fixture('4', 'Tostado de Café por libra', 'tostado-verificacion', 'Servicios de tostaduría', 30),
+  fixture('5', 'Molido de Café por libra', 'molido-verificacion', 'Servicios de tostaduría', 5),
+  fixture('6', 'Empacado de Café por libra', 'empacado-verificacion', 'Servicios de tostaduría', 15),
+  fixture('7', 'Trillado de Café por libra', 'trillado-verificacion', 'SERVICIOS DE TOSTADURIA', 8),
+];
+let failProducts = false;
+const backend = http.createServer((req, res) => {
+  const url = new URL(req.url, 'http://localhost');
+  res.setHeader('content-type', 'application/json');
+  if (url.pathname === '/rest/v1/products') {
+    if (failProducts) { res.writeHead(503); res.end(JSON.stringify({message: 'Local fixture unavailable'})); return; }
+    const status = url.searchParams.get('status');
+    const data = records.filter(p => !status || status === `eq.${p.status}`);
+    res.end(JSON.stringify(data));
+  } else {
+    res.end('[]');
+  }
+});
+await new Promise(resolve => backend.listen(0, '127.0.0.1', resolve));
+const backendUrl = `http://127.0.0.1:${backend.address().port}`;
+const env = {...process.env, NEXT_PUBLIC_SUPABASE_URL: backendUrl,
+  NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: 'sb_publishable_local_fixture', NEXT_TELEMETRY_DISABLED: '1'};
+const run = (args) => new Promise((resolve, reject) => {
+  const p = spawn(process.execPath, args, {cwd, env, stdio: 'inherit'});
+  p.on('error', reject);
+  p.on('exit', code => code === 0 ? resolve() : reject(new Error(`Command exited ${code}`)));
+});
+let app;
+try {
+  await run(['node_modules/next/dist/bin/next', 'build']);
+  const portServer = http.createServer();
+  await new Promise(resolve => portServer.listen(0, '127.0.0.1', resolve));
+  const port = portServer.address().port;
+  await new Promise(resolve => portServer.close(resolve));
+  const base = `http://127.0.0.1:${port}`;
+  app = spawn(process.execPath, ['node_modules/next/dist/bin/next', 'start', '--hostname', '127.0.0.1', '--port', String(port)], {cwd, env, stdio: 'inherit'});
+  let ready = false;
+  for (let i = 0; i < 150; i++) {
+    try { if ((await fetch(base + '/collections/all')).ok) { ready = true; break; } } catch {}
+    await new Promise(resolve => setTimeout(resolve, 200));
+  }
+  assert.ok(ready, 'Production server must start');
+  const listingRoutes = ['/', '/collections/all', '/collections/cafe-lojanias', '/search'];
+  async function page(path) {
+    const response = await fetch(base + path);
+    const html = (await response.text()).replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '');
+    return {response, html};
+  }
+  for (const route of [...listingRoutes, '/products/cafe-verificacion']) {
+    const {response, html} = await page(route);
+    assert.equal(response.status, 200, route);
+    assert.ok(html.includes('Café Verificación Inicial'), route + ' initial name');
+    assert.ok(html.includes('$7.00 USD'), route + ' initial price');
+    assert.ok(!html.includes('Café Borrador Oculto'), route + ' excludes drafts');
+    assert.ok(response.headers.get('cache-control')?.includes('no-store'), route + ' must not freeze the response');
+  }
+  console.log('PASS: production listings, search, homepage and product detail use current published data');
+
+  const serviceNames = records.slice(3).map(p => p.name);
+  const productCatalog = await page('/collections/all');
+  const serviceCatalog = await page('/collections/servicios-de-tostaduria');
+  assert.equal(serviceCatalog.response.status, 200, 'Roastery service catalog');
+  assert.ok(productCatalog.html.includes('Accesorio Verificación'), 'Products include accessories');
+  assert.ok(!serviceCatalog.html.includes('Café Verificación Inicial'), 'Coffee products are separate from services');
+  assert.ok(!serviceCatalog.html.includes('Accesorio Verificación'), 'Accessories are separate from services');
+  for (const name of serviceNames) {
+    assert.ok(serviceCatalog.html.includes(name), 'Service is listed: ' + name);
+    assert.ok(!productCatalog.html.includes(name), 'Service is excluded from products: ' + name);
+  }
+  records[6].status = 'archived';
+  assert.ok(!(await page('/collections/servicios-de-tostaduria')).html.includes(serviceNames[3]), 'Archived services stay hidden');
+  console.log('PASS: products and roastery services are separated, including normalized categories and archived services');
+
+  records[0] = {...records[0], name: 'Café Verificación Actualizado', slug: 'cafe-renombrado-verificacion',
+    product_variants: [{...records[0].product_variants[0], price_cents: 900}],
+    product_media: [{storage_path: 'products/foto-actualizada.jpg', alt_text: 'Foto Actualizada', position: 0}]};
+  for (const route of [...listingRoutes, '/products/cafe-renombrado-verificacion']) {
+    const {response, html} = await page(route);
+    assert.equal(response.status, 200, route);
+    assert.ok(html.includes('Café Verificación Actualizado'), route + ' updated name');
+    assert.ok(html.includes('$9.00 USD'), route + ' updated price');
+    assert.ok(html.includes('foto-actualizada.jpg'), route + ' updated image');
+    assert.ok(!html.includes('Café Verificación Inicial'), route + ' removes old name');
+  }
+  assert.equal((await page('/products/cafe-verificacion')).response.status, 404, 'Old slug is no longer published');
+  console.log('PASS: name, price, image and slug edits appear without rebuilding');
+
+  records[0].status = 'archived';
+  for (const route of listingRoutes) {
+    const {html} = await page(route);
+    assert.ok(!html.includes('Café Verificación Actualizado'), route + ' removes archived product');
+  }
+  assert.equal((await page('/products/cafe-renombrado-verificacion')).response.status, 404, 'Archived product is unavailable');
+  records = records.map(p => ({...p, status: 'archived'}));
+  for (const route of listingRoutes) {
+    const {html} = await page(route);
+    assert.ok(!html.includes('Accesorio Verificación'), route + ' empty catalog');
+    assert.ok(!html.includes('Café Gourmet de Origen 400g'), route + ' must not resurrect the old JSON catalog');
+  }
+  console.log('PASS: archived products stay hidden, including an entirely empty catalog');
+  failProducts = true;
+  const {html} = await page('/collections/all');
+  assert.ok(!html.includes('Café Gourmet de Origen 400g'), 'A backend failure must not publish outdated fallback prices');
+  console.log('PASS: backend failures never restore outdated product data');
+} finally {
+  if (app) {
+    app.kill('SIGTERM');
+    await new Promise(resolve => {app.once('exit', resolve); setTimeout(resolve, 3000);});
+  }
+  await new Promise(resolve => backend.close(resolve));
+}

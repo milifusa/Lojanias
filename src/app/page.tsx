@@ -2,15 +2,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { getSiteSection } from "@/lib/site-content";
 import { SiteHeader } from "@/components/site-header";
+import { formatPrice, getCatalogProductsByCategory } from "@/lib/catalog";
 
-const products = [
-  { name: "Café Gourmet de Origen 400g", price: "$11.00 USD", image: "/images/cafe-gourmet-400g.png", slug: "cafe-gourmet-origen-400g" },
-  { name: "Café Gourmet de Origen 200g", price: "$6.00 USD", image: "/images/cafe-gourmet-200g.png", slug: "cafe-gourmet-origen-200g" },
-  { name: "Café Especial de 250g", price: "$3.00 USD", image: "/images/cafe-especial-250g.webp", slug: "cafe-especial-250g" },
-  { name: "Café Especial de 400g", price: "$5.00 USD", image: "/images/cafe-especial-400g.png", slug: "cafe-especial-400g" },
-  { name: "Café Tradicional de 400g", price: "$3.50 USD", image: "/images/cafe-tradicional-400g.png", slug: "cafe-tradicional-400g" },
-  { name: "Café Tradicional de 200g", price: "$1.75 USD", image: "/images/cafe-tradicional-200g.png", slug: "cafe-tradicional-200g" },
-];
+export const dynamic = "force-dynamic";
 
 const methods = [
   { title: "V60", text: "Una taza limpia, aromática y precisa.", image: "/images/v60-hario.png", href: "/products/v60-hario", link: "Ver V60 →" },
@@ -26,7 +20,12 @@ const blogPosts = [
 ];
 
 export default async function Home() {
-  const [hero, story] = await Promise.all([getSiteSection("home.hero"), getSiteSection("home.story")]);
+  const [hero, story, coffeeProducts] = await Promise.all([
+    getSiteSection("home.hero"),
+    getSiteSection("home.story"),
+    getCatalogProductsByCategory("cafe-lojanias"),
+  ]);
+  const products = coffeeProducts.slice(0, 6);
   return (
     <main>
       <SiteHeader />
@@ -47,9 +46,9 @@ export default async function Home() {
         <h2 id="best-sellers-title">Café Lojanías más vendido</h2>
         <div className="product-grid">
           {products.map((product) => (
-            <a className="product-card" href={`/products/${product.slug}`} key={product.slug}>
-              <div className="product-picture"><Image src={product.image} alt={product.name} fill sizes="(max-width: 749px) 50vw, 25vw" /></div>
-              <div className="product-meta"><h3>{product.name}</h3><span>{product.price}</span></div>
+            <a className="product-card" href={`/products/${product.handle}`} key={product.handle}>
+              <div className="product-picture"><Image src={product.image} alt={product.imageAlt} fill sizes="(max-width: 749px) 50vw, 25vw" unoptimized={product.image.startsWith("http")} /></div>
+              <div className="product-meta"><h3>{product.title}</h3><span>{formatPrice(product.variants[0]?.price ?? "0")}</span></div>
             </a>
           ))}
         </div>

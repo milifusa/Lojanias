@@ -36,12 +36,16 @@ export const categoryDetails = {
   },
   "servicios-de-tostaduria": {
     title: "Servicios de tostaduría",
-    description: "Trillado, tostado, molienda y empacado para productores y negocios.",
+    description: "Tostado, molido, trillado y enfundado de café para productores y negocios.",
     image: "/images/servicios-tostaduria.jpg",
   },
 } as const;
 
 export type CategorySlug = keyof typeof categoryDetails;
+
+export function isRoasteryService(product: Product) {
+  return product.productType.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLocaleLowerCase("es").trim() === "servicios de tostaduria";
+}
 
 export function getProduct(handle: string) {
   return products.find((product) => product.handle === handle);
@@ -97,9 +101,9 @@ export async function getCatalogProducts() {
   const supabase = createPublicClient();
   if (!supabase) return products;
   const { data, error } = await supabase.from("products").select("id,name,slug,description,product_type,product_variants(id,name,price_cents,is_available,sku),product_media(storage_path,alt_text,position)").eq("status", "active").order("name");
-  if (error || !data?.length) return products;
+  if (error) throw new Error("No se pudo cargar el catálogo actualizado.");
   const imageUrl = (path: string) => supabase.storage.from("catalog-media").getPublicUrl(path).data.publicUrl;
-  return (data as DatabaseProduct[]).map((product) => mapDatabaseProduct(product, imageUrl));
+  return ((data ?? []) as DatabaseProduct[]).map((product) => mapDatabaseProduct(product, imageUrl));
 }
 
 export async function getCatalogProduct(handle: string) {

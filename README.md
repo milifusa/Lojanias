@@ -19,6 +19,14 @@ Shopify debe permanecer activo hasta validar catálogo, pedidos, pagos y SEO.
 
 La tienda queda disponible en `http://localhost:3000`.
 
+### Verificar la actualización del catálogo
+
+Ejecuta `npm run lint` y `npm run test:catalog`. La segunda comprobación compila y ejecuta una versión de producción con un servidor local que simula Supabase; no utiliza ni modifica la base de datos real.
+
+La prueba comprueba cambios de nombre, precio, fotografía y dirección sin recompilar, además de borradores, productos archivados, un catálogo vacío y errores de conexión. Revisa portada, catálogo, categorías, buscador y ficha de producto. Las variables de Supabase de prueba solo se aplican a los procesos de esta comprobación; para publicar, Vercel debe realizar una compilación nueva con las variables del proyecto real.
+
+El menú Catálogo separa Productos (cafés y accesorios) de Servicios de tostaduría (tostado, molido, trillado y enfundado/empacado). La categoría del administrador determina dónde aparece cada registro y se conserva su estado de publicación.
+
 ## Base de datos y administración
 
 Las migraciones de `supabase/migrations` incluyen productos, variantes,
