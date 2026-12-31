@@ -5,6 +5,8 @@ import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { blogPosts, getPublishedBlogPost } from "@/lib/content";
 
+export const dynamic = "force-dynamic";
+
 export function generateStaticParams() { return blogPosts.map((post) => ({ slug:post.slug })); }
 export async function generateMetadata({params}:PageProps<"/blogs/noticias/[slug]">) { const {slug}=await params; const post=await getPublishedBlogPost(slug); return post ? {title:post.title,description:post.excerpt,openGraph:{images:[post.image]}} : {}; }
 

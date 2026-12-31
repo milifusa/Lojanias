@@ -29,6 +29,13 @@ El menú Catálogo separa Productos (cafés y accesorios) de Servicios de tostad
 
 Al crear o editar un registro, el selector **Mostrar en** permite elegir **Productos** o **Tostaduría**. En Productos se conserva la categoría Café Lojanías, Accesorios o la categoría existente. El listado del administrador indica la ubicación de cada registro. Esta elección utiliza el campo de categoría actual, sin migraciones ni cambios masivos de datos.
 
+### Actualización automática
+
+La tienda incluye sincronización automática mediante `/api/live-status`:
+
+- **Cambios del catálogo, secciones, blog o ajustes:** las pestañas abiertas detectan cambios publicados en pocos segundos (y de inmediato entre pestañas del mismo navegador) y refrescan la vista sin esperar una nueva publicación del código.
+- **Nueva versión publicada (GitHub/Vercel):** las páginas abiertas detectan el cambio de versión y se recargan automáticamente. Si hay un formulario con cambios sin guardar (por ejemplo en el administrador o en el checkout), se muestra un aviso para actualizar sin perder lo escrito.
+
 ## Base de datos y administración
 
 Las migraciones de `supabase/migrations` incluyen productos, variantes,
